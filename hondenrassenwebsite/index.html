@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welk hondenras past bij jou?</title>
+  <link rel="stylesheet" href="stijl.css" />
+</head>
+<body>
+
+  <!-- Startscherm -->
+  <div id="startScherm" class="scherm">
+    <div class="startInhoud">
+      <h1>Welk hondenras past bij jou?</h1>
+      <p>Beantwoord een paar vragen en ontdek welk hondenras het beste bij jouw levensstijl past.</p>
+      <button id="startKnop" class="knop">Start de quiz</button>
+    </div>
+  </div>
+
+  <!-- Quizscherm -->
+  <div id="quizScherm" class="scherm verborgen">
+    <!-- Voortgangsbalk -->
+    <div id="voortgangsContainer">
+      <div id="voortgangsBalk"></div>
+      <span id="voortgangsTekst">Vraag 1 van 6</span>
+    </div>
+
+    <!-- Vraagkaart -->
+    <div id="vraagKaart">
+      <h2 id="vraagTekst"></h2>
+      <div id="antwoordenGrid"></div>
+    </div>
+
+    <!-- Terug knop -->
+    <button id="terugKnop" class="knop secundair verborgen">← Terug</button>
+  </div>
+
+  <!-- Resultaatscherm -->
+  <div id="resultaatScherm" class="scherm verborgen">
+    <div id="resultaatKaart">
+      <h2>Jouw ideale ras is...</h2>
+      <h1 id="rasNaam"></h1>
+      <img id="rasAfbeelding" src="" alt="Hondenras" />
+      <p id="rasBeschrijving"></p>
+      <div id="rasEigenschappen"></div>
+      <button id="opnieuKnop" class="knop">Doe de quiz opnieuw</button>
+    </div>
+  </div>
+
+  <script src="quiz.js"></script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+/* Algemene stijlen */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #f5f0eb;
+  color: #333;
+  min-height: 100vh;
+}
+
+/* Schermen — alleen het actieve scherm is zichtbaar */
+.scherm {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.verborgen {
+  display: none !important;
+}
+
+/* ── Startscherm ── */
+.startInhoud {
+  text-align: center;
+  max-width: 600px;
+}
+
+.startInhoud h1 {
+  font-size: 2.4rem;
+  color: #2c3e50;
+  margin-bottom: 16px;
+}
+
+.startInhoud p {
+  font-size: 1.1rem;
+  color: #666;
+  margin-bottom: 32px;
+  line-height: 1.6;
+}
+
+/* ── Knoppen ── */
+.knop {
+  background: #e8734a;
+  color: white;
+  border: none;
+  padding: 14px 36px;
+  border-radius: 30px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.knop:hover {
+  background: #cf5f38;
+  transform: translateY(-2px);
+}
+
+.knop.secundair {
+  background: transparent;
+  color: #e8734a;
+  border: 2px solid #e8734a;
+  margin-top: 16px;
+}
+
+.knop.secundair:hover {
+  background: #e8734a;
+  color: white;
+}
+
+/* ── Quizscherm ── */
+#quizScherm {
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Voortgangsbalk */
+#voortgangsContainer {
+  width: 100%;
+  max-width: 700px;
+  text-align: center;
+}
+
+#voortgangsTekst {
+  font-size: 0.9rem;
+  color: #888;
+  display: block;
+  margin-bottom: 8px;
+}
+
+#voortgangsBalk {
+  height: 8px;
+  background: #ddd;
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+
+#voortgangsBalk::after {
+  content: '';
+  display: block;
+  height: 100%;
+  background: #e8734a;
+  border-radius: 4px;
+  width: var(--voortgang, 0%);
+  transition: width 0.4s ease;
+}
+
+/* Vraagkaart */
+#vraagKaart {
+  background: white;
+  border-radius: 20px;
+  padding: 36px 32px;
+  max-width: 700px;
+  width: 100%;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+}
+
+#vraagTekst {
+  font-size: 1.5rem;
+  color: #2c3e50;
+  margin-bottom: 28px;
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* Antwoordenraster — plaatjes in een grid */
+#antwoordenGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 16px;
+}
+
+/* Elke antwoordkaart */
+.antwoordKaart {
+  border: 2px solid #e0d8d0;
+  border-radius: 14px;
+  padding: 12px;
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+  background: #faf8f5;
+}
+
+.antwoordKaart:hover {
+  border-color: #e8734a;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(232,115,74,0.18);
+}
+
+/* Plaatje in antwoordkaart */
+.antwoordKaart img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+/* Emoji-variant (geen foto) */
+.antwoordKaart .antwoordEmoji {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.antwoordKaart span.antwoordLabel {
+  font-size: 0.95rem;
+  color: #444;
+  font-weight: 600;
+  display: block;
+}
+
+/* ── Resultaatscherm ── */
+#resultaatKaart {
+  background: white;
+  border-radius: 20px;
+  padding: 40px 32px;
+  max-width: 540px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.1);
+}
+
+#resultaatKaart h2 {
+  font-size: 1.1rem;
+  color: #888;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+#resultaatKaart h1 {
+  font-size: 2.2rem;
+  color: #e8734a;
+  margin-bottom: 20px;
+}
+
+#rasAfbeelding {
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  border-radius: 16px;
+  margin-bottom: 20px;
+  transition: opacity 0.4s ease;
+  background: #f0e9e2;
+}
+
+#rasBeschrijving {
+  font-size: 1rem;
+  color: #555;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+/* Eigenschappen-chips */
+#rasEigenschappen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 28px;
+}
+
+.eigenschapChip {
+  background: #f0e9e2;
+  color: #c0582a;
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Responsive aanpassingen */
+@media (max-width: 480px) {
+  .startInhoud h1 { font-size: 1.8rem; }
+  #vraagTekst { font-size: 1.2rem; }
+  #antwoordenGrid { grid-template-columns: repeat(2, 1fr); }
+}
